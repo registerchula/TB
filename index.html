@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBAT Online Score Report</title>
+
+
+<!-- ใช้ Sarabun หลายน้ำหนัก เพื่อทำตัวบางลงได้จริง -->
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+<style>
+  :root{
+    --pink:#b31b6e;     /* สีชมพูหลักในหน้า */
+    --title:#95456A;    /* สีหัวข้อ TBAT Online Score Report (ตามที่สั่ง) */
+    --grid:#ececec;     /* ลายกริดพื้นหลังจางๆ */
+  }
+
+  /* โครงหน้าหลัก */
+  body{
+    margin:0;
+    font-family:'Sarabun',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    background:#fff;
+  }
+  .page{
+    max-width: 420px;
+    margin:0 auto;
+    padding:20px 16px 40px;
+    /* พื้นหลังลายตาราง */
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0 1px, transparent 1px 16px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.02) 0 1px, transparent 1px 16px);
+    border:1px solid #e6e6e6;
+  }
+
+  /* ===== ส่วนหัว 2 บรรทัด: ปรับ "ชิดขวา" ตามคำสั่ง ===== */
+  h1,h2{margin:0;color:var(--pink)}
+  h1{font-size:22px;font-weight:400;line-height:1.35;text-align:right;}  /* <-- ชิดขวา */
+  h2{font-size:16px;font-weight:400;margin-top:4px;text-align:right;}    /* <-- ชิดขวา */
+
+  /* ธงไทย: อยู่บรรทัดถัดไป และชิดขวา */
+  .flag-row{
+    display:flex;
+    justify-content:flex-end; /* <-- ชิดขวา */
+    margin-top:6px;
+  }
+  .flag{ width:24px; height:auto; display:block; }
+
+  /* หัวเรื่องใหญ่: เปลี่ยนสีเป็น #95456A ตามที่สั่ง */
+  .title{
+    font-size:28px;
+    font-weight:700;
+    color:var(--title);  /* <-- เปลี่ยนสี */
+    text-align:left;
+    margin:26px 0 18px;
+  }
+
+  /* ===== ตั้งแต่คำว่า Name ลงไป: ทำให้ "บางลงกว่านี้" ===== */
+  .label{
+    color:var(--pink);
+    font-weight:400;  /* เดิม 700 → ลดให้บางลง */
+    margin-top:14px;
+  }
+  .value{
+    margin:6px 0 10px;
+    font-weight:250;  /* เดิม 400 → บางลง */
+  }
+
+  table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:14px;
+    font-size:16px;
+  }
+  th,td{
+    text-align:left;
+    padding:8px 6px;
+    border-bottom:1px solid #cfcfcf;
+  }
+  th{
+    color:var(--pink);
+    font-weight:400;  /* เดิม 700 → บางลง */
+  }
+  td{
+    font-weight:250;  /* ค่าคะแนน/ข้อความให้บางลง */
+  }
+  tr.total td{
+    background:#f2f2f2;
+    font-weight:400;  /* เดิม 700 → บางลง แต่ยังเน้นเล็กน้อย */
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <!-- บรรทัดหัว ชิดขวาแล้ว -->
+    <h1>CUATC Registration System</h1>
+    <h2>Chulalongkorn University Academic Testing Center</h2>
+
+    <!-- ธงไทย: ชิดขวา และเป็น inline SVG (แสดงแน่นอน) -->
+    <div class="flag-row" aria-hidden="true">
+      <svg class="flag" viewBox="0 0 30 18" role="img" aria-label="Thailand flag">
+        <!-- แถบ 1:1:2:1:1 -->
+        <rect width="30" height="18" fill="#A51931"/>
+        <rect y="3" width="30" height="3" fill="#F4F5F8"/>
+        <rect y="6" width="30" height="6" fill="#2D2A4A"/>
+        <rect y="12" width="30" height="3" fill="#F4F5F8"/>
+        <rect y="15" width="30" height="3" fill="#A51931"/>
+      </svg>
+    </div>
+
+    <!-- หัวเรื่องใหญ่: สี #95456A -->
+    <div class="title">TBAT Online Score Report</div>
+
+    <!-- ตั้งแต่ตรงนี้ลงไป: น้ำหนักตัวอักษรบางลงตามสั่ง -->
+    <div class="label">Name</div>
+    <div class="value">Mr. Piyawat Tullayadechapa</div>
+
+    <div class="label">Citizen ID</div>
+    <div class="value">1409903631680</div>
+
+    <div class="label">Application No.</div>
+    <div class="value">6811016406</div>
+
+    <div class="label">Subject Code</div>
+    <div class="value">TBAT</div>
+
+    <div class="label">Test Date</div>
+    <div class="value">6 Jul 2025</div>
+
+    <div class="label">Valid thru</div>
+    <div class="value">6 Jul 2027</div>
+
+    <table>
+      <tr><th>Part/Skill</th><th>Score</th></tr>
+      <tr><td>Physics (800)</td><td>560</td></tr>
+      <tr><td>Chemistry (800)</td><td>540</td></tr>
+      <tr><td>Biology (800)</td><td>580</td></tr>
+      <tr class="total"><td>Total (2400)</td><td>1680</td></tr>
+    </table>
+  </div>
+</body>
+</html>
